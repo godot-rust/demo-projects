@@ -45,6 +45,7 @@ impl IArea2D for Paddle {
 
             if !self.you_hidden && self.motion != 0.0 {
                 self.you_label.hide();
+                self.you_hidden = true;
             }
 
             self.motion *= MOTION_SPEED;
@@ -55,6 +56,7 @@ impl IArea2D for Paddle {
             self.base_mut().rpc("set_pos_and_motion", args);
         } else if !self.you_hidden {
             self.you_label.hide();
+            self.you_hidden = true;
         }
 
         let translation = Vector2::new(0.0, self.motion * delta);
