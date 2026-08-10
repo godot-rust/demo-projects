@@ -10,7 +10,6 @@ pub struct UserInterface {
 
 #[godot_api]
 impl UserInterface {
-    #[func]
     pub fn on_mob_squashed(&mut self) {
         self.score += 1;
 

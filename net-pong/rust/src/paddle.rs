@@ -1,4 +1,4 @@
-use godot::classes::{Area2D, Input, Label};
+use godot::classes::{Area2D, IArea2D, Input, Label};
 use godot::global::randf;
 use godot::prelude::*;
 
@@ -16,8 +16,6 @@ struct Paddle {
 
     base: Base<Area2D>,
 }
-
-use godot::classes::IArea2D;
 
 #[godot_api]
 impl IArea2D for Paddle {

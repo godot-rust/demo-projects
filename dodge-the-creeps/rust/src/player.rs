@@ -16,7 +16,6 @@ impl Player {
     #[signal]
     pub fn hit();
 
-    #[func]
     fn on_player_body_entered(&mut self, _body: Gd<Node2D>) {
         self.base_mut().hide();
         self.signals().hit().emit();
@@ -25,7 +24,8 @@ impl Player {
             .base()
             .get_node_as::<CollisionShape2D>("CollisionShape2D");
 
-        collision_shape.set_deferred("disabled", &true.to_variant());
+        // Type-safe alternative to set_deferred("disabled", &true.to_variant()).
+        collision_shape.run_deferred_gd(|mut shape| shape.set_disabled(true));
     }
 
     #[func]
@@ -70,7 +70,6 @@ impl IArea2D for Player {
 
         let mut velocity = Vector2::new(0.0, 0.0);
 
-        // Note: exact=false by default, in Rust we have to provide it explicitly
         let input = Input::singleton();
         if input.is_action_pressed("move_right") {
             velocity += Vector2::RIGHT;

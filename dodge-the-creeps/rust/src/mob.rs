@@ -17,7 +17,6 @@ impl Mob {
         self.base_mut().queue_free();
     }
 
-    #[func]
     pub fn on_start_game(&mut self) {
         self.base_mut().queue_free();
     }

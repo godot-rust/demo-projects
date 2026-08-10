@@ -1,6 +1,6 @@
 use crate::{hud, mob, player};
 
-use godot::classes::{AudioStreamPlayer, Marker2D, PathFollow2D, RigidBody2D, Timer};
+use godot::classes::{AudioStreamPlayer, Marker2D, PathFollow2D, Timer};
 use godot::prelude::*;
 
 use std::f32::consts::PI;
@@ -66,7 +66,7 @@ impl INode for Main {
             .connect_other(&main, Self::on_mob_timer_timeout);
 
         // Main.StartTimer::timeout -> Main::on_start_timer_timeout is set up in the Editor's Inspector UI, but could be done here as well,
-        // as follows. Note that signal handlers connected via Rust do not need a #[func] annotation, they can remain entirely visible to Godot.
+        // as follows. Note that signal handlers connected via Rust do not need a #[func] annotation, they can remain entirely invisible to Godot.
         //
         // self.start_timer()
         //     .signals()
@@ -77,7 +77,6 @@ impl INode for Main {
 
 #[godot_api]
 impl Main {
-    // No #[func] here, this method is directly called from Rust (via type-safe signals).
     fn game_over(&mut self) {
         self.score_timer().stop();
         self.mob_timer().stop();
@@ -88,7 +87,6 @@ impl Main {
         self.death_sound.play();
     }
 
-    // No #[func].
     pub fn new_game(&mut self) {
         let start_position = self.base().get_node_as::<Marker2D>("StartPosition");
 
@@ -110,34 +108,28 @@ impl Main {
         self.score_timer().start();
     }
 
-    // No #[func], connected in pure Rust.
     fn on_score_timer_timeout(&mut self) {
         self.score += 1;
 
         self.hud.bind_mut().update_score(self.score);
     }
 
-    // No #[func], connected in pure Rust.
     fn on_mob_timer_timeout(&mut self) {
         let mut mob_spawn_location = self
             .base()
             .get_node_as::<PathFollow2D>("MobPath/MobSpawnLocation");
 
-        let mut mob_scene = self.mob_scene.instantiate_as::<RigidBody2D>();
+        let mut mob = self.mob_scene.instantiate_as::<mob::Mob>();
 
-        let progress = rand::random_range(u32::MIN..u32::MAX);
-
-        mob_spawn_location.set_progress(progress as f32);
-        mob_scene.set_position(mob_spawn_location.get_position());
+        let progress = rand::random_range(0.0..=1.0);
+        mob_spawn_location.set_progress_ratio(progress);
+        mob.set_position(mob_spawn_location.get_position());
 
         let mut direction = mob_spawn_location.get_rotation() + PI / 2.0;
         direction += rand::random_range(-PI / 4.0..PI / 4.0);
 
-        mob_scene.set_rotation(direction);
+        mob.set_rotation(direction);
 
-        self.base_mut().add_child(&mob_scene);
-
-        let mut mob = mob_scene.cast::<mob::Mob>();
         let range = {
             // Local scope to bind `mob` user object
             let mob = mob.bind();
@@ -151,6 +143,8 @@ impl Main {
             .signals()
             .start_game()
             .connect_other(&mob, mob::Mob::on_start_game);
+
+        self.base_mut().add_child(&mob);
     }
 
     // These timers could also be stored as OnReady fields, but are now fetched via function for demonstration purposes.
