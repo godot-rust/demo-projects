@@ -42,7 +42,7 @@ impl IArea2D for Ball {
         // Use base_mut() to allow for reentrancy – required if a game stops, and we need to reset our ball.
         let mut guard = self.base_mut();
 
-        // Each peer only decides when the ball is out on its own side: the authority (master) on the left, the puppet on the right.
+        // Each peer only decides when ball is out-of-bounds on their side: authority (master) on the left, puppet on the right.
         // This makes the game playable even if latency is high and the ball is going fast. Otherwise, the ball might be out on the
         // other player's screen but not on this one.
         let is_authority = guard.is_multiplayer_authority();
@@ -50,10 +50,10 @@ impl IArea2D for Ball {
         let out_right = !is_authority && ball_pos.x > screen_size.x;
 
         if out_left || out_right {
-            // Ball out on the right side -> point for the left player.
-            let args = vslice![out_right];
-            parent.rpc("update_score", args);
-            guard.rpc("reset_ball", args);
+            // Ball out on the right side -> point for left player.
+            let left_scores = vslice![out_right];
+            parent.rpc("update_score", left_scores);
+            guard.rpc("reset_ball", left_scores);
         }
     }
 }

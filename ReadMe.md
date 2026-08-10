@@ -32,6 +32,15 @@ We currently feature the following demo projects:
   - Godot upstream demo: [networking/multiplayer_pong](https://github.com/godotengine/godot-demo-projects/tree/master/networking/multiplayer_pong)
 
 
+## Running a demo
+
+Build the Rust library, then open the demo's `godot/project.godot` in the Godot editor:
+
+```bash
+cargo build -p dodge-the-creeps
+```
+
+
 ## Engine and library versions
 
 Demos are written to work with **latest stable** Godot version (last official release), and last `master` version of godot-rust.
@@ -42,6 +51,21 @@ versions, as the projects need migration and this would prevent us from showcasi
 support for older versions, see [Compatibility and Stability][book-compatibility].
 
 If you're interested in GDScript demos for Godot itself, check out [godot-demo-projects].
+
+
+## Asset credits
+
+| Demo | Asset | Author | License |
+|---|---|---|---|
+| Dodge the Creeps | Godot project | KidsCanCode | [MIT](dodge-the-creeps/godot/LICENSE) |
+| Dodge the Creeps | Images ("Abstract Platformer") | [Kenney](https://www.kenney.nl/assets/abstract-platformer) | CC0 1.0 |
+| Dodge the Creeps | Font (Xolonium) | Severin Meyer | [OFL 1.1](dodge-the-creeps/godot/fonts/LICENSE.txt) |
+| Dodge the Creeps, Squash the Creeps | Music ("House In a Forest Loop") | [HorrorPen](https://opengameart.org/content/loop-house-in-a-forest) | [CC-BY 3.0](http://creativecommons.org/licenses/by/3.0/) |
+| Squash the Creeps | 3D models, materials | [Godot Engine contributors](https://github.com/godotengine/godot-demo-projects/tree/master/3d/squash_the_creeps) | [MIT](https://github.com/godotengine/godot-demo-projects/blob/master/LICENSE.md) |
+| Squash the Creeps | Font (Montserrat) | The Montserrat Project Authors | [OFL 1.1](squash-the-creeps/godot/fonts/LICENSE.txt) |
+| Net Pong | Godot project | [Godot Engine contributors](https://github.com/godotengine/godot-demo-projects/tree/master/networking/multiplayer_pong) | [MIT](https://github.com/godotengine/godot-demo-projects/blob/master/LICENSE.md) |
+| Net Pong | Rust project template | [Asdrome](https://github.com/asdrome/rust-template-godot) | [MIT](net-pong/LICENSE) |
+| Net Pong | godot-rust Ferris icon | godot-rust | [CC BY-NC-SA 4.0](https://github.com/godot-rust/assets/blob/master/asset-licenses.md) |
 
 
 ## Contributions
