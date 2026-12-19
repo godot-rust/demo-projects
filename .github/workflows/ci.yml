@@ -51,7 +51,7 @@ jobs:
   rustfmt:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: "Install Rust"
         uses: ./.github/composite/rust
@@ -65,7 +65,7 @@ jobs:
   clippy:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: "Install Rust"
         uses: ./.github/composite/rust
@@ -118,7 +118,7 @@ jobs:
             rust-special: -msrv
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: "Patch Cargo.toml to use nightly extension API"
         # Only on Linux because godot4-prebuilt/nightly branch doesn't have artifacts for other platforms.
@@ -195,7 +195,7 @@ jobs:
 
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # macOS: needed for 'timeout' command in check script.
       - name: "Install coreutils (macOS)"
@@ -241,7 +241,7 @@ jobs:
   cargo-deny-machete:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Deny
       # Note: manually downloading is ~30s faster than https://github.com/EmbarkStudios/cargo-deny-action
@@ -267,10 +267,10 @@ jobs:
   license-guard:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: "Check license headers"
-        uses: 'apache/skywalking-eyes/header@v0.6.0'
+        uses: 'apache/skywalking-eyes/header@v0.9.0'
         with:
           # log: debug # optional: set the log level. The default value is `info`.
           config: .github/other/licenserc.yml
