@@ -31,7 +31,7 @@ runs:
 
 #    - name: "Check cache for installed Godot version"
 #      id: "cache-godot"
-#      uses: actions/cache@v4
+#      uses: actions/cache@v6
 #      with:
 #        path: ${{ runner.temp }}/godot_bin
 #        key: ${{ inputs.artifact-name }}-v${{ inputs.godot-ver }}
@@ -51,7 +51,8 @@ runs:
         fi
         
         curl "$url" -Lo artifact.zip --retry 3
-        unzip artifact.zip -d $RUNNER_DIR/godot_bin
+        # 7-Zip is preinstalled on all runner images, unlike unzip (missing on Windows).
+        7z x artifact.zip -o"$RUNNER_DIR/godot_bin"
       shell: bash
 
     - name: "Prepare Godot executable"
