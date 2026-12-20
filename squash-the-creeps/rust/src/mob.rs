@@ -5,12 +5,16 @@ use std::f32::consts::PI;
 #[derive(GodotClass)]
 #[class(init, base=CharacterBody3D)]
 pub struct Mob {
-    // Minimum speed of the mob in meters per second.
+    /// Minimum speed of the mob in meters per second.
     #[export]
+    #[init(val = 10.0)]
     min_speed: f32,
-    // Maximum speed of the mob in meters per second.
+
+    /// Maximum speed of the mob in meters per second.
     #[export]
+    #[init(val = 18.0)]
     max_speed: f32,
+
     base: Base<CharacterBody3D>,
 }
 
@@ -20,9 +24,9 @@ impl ICharacterBody3D for Mob {
         self.base_mut().move_and_slide();
     }
 }
+
 #[godot_api]
 impl Mob {
-    #[func]
     pub fn initialize(&mut self, start_position: Vector3, player_position: Vector3) {
         self.base_mut()
             .look_at_from_position(start_position, player_position);
@@ -32,29 +36,22 @@ impl Mob {
 
         let random_speed = rand::random_range(self.min_speed..self.max_speed);
 
-        // We calculate a forward velocity first, which represents the speed.
-        self.base_mut()
-            .set_velocity(Vector3::FORWARD * random_speed);
+        // Compute the forward velocity, then rotate it by the mob's Y rotation, so that it moves in the direction it's looking.
+        let rotation_y = self.base().get_rotation().y;
+        let velocity = (Vector3::FORWARD * random_speed).rotated(Vector3::UP, rotation_y);
+        self.base_mut().set_velocity(velocity);
 
-        let rotation = self.base().get_rotation();
-        let velocity = self.base().get_velocity();
-
-        // We then rotate the vector based on the mob's Y rotation to move in the direction it's looking.
-        self.base_mut()
-            .set_velocity(velocity.rotated(Vector3::UP, rotation.y));
-
-        let animation_speed = rand::random_range(1.0..6.0);
+        let animation_speed: f32 = rand::random_range(1.0..6.0);
 
         self.base()
             .get_node_as::<AnimationPlayer>("AnimationPlayer")
-            .set_speed_scale(animation_speed as f32)
+            .set_speed_scale(animation_speed);
     }
 
     // Emitted when the player jumped on the mob.
     #[signal]
     pub fn squashed();
 
-    #[func]
     pub fn squash(&mut self) {
         self.signals().squashed().emit();
 
